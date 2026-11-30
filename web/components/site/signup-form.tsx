@@ -1,3 +1,5 @@
+"use client"
+
 import { cn } from "cn";
 
 import { Button } from "@/components/ui/button";
@@ -17,10 +19,27 @@ import {
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
 
+import { useForm } from "react-hook-form";
+import signupFormShema, { SignupFormInput } from "@/schema/signup-schema";
+import { zodResolver } from "@hookform/resolvers/zod";
+
 export function SignupForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  const { register, handleSubmit } = useForm<SignupFormInput>({
+    resolver: zodResolver(signupFormShema),
+    defaultValues: {
+      name: "",
+      password: "",
+      confirmPassword: "",
+    },
+  });
+
+  const onSubmit = (data: SignupFormInput) => {
+    console.log("Form submitted", data);
+  };
+
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
@@ -31,11 +50,17 @@ export function SignupForm({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form>
+          <form onSubmit={handleSubmit(onSubmit)}>
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="name">Full Name</FieldLabel>
-                <Input id="name" type="text" placeholder="John Doe" required />
+                <Input
+                  id="name"
+                  type="text"
+                  placeholder="John Doe"
+                  required
+                  {...register("name")}
+                />
               </Field>
               <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
@@ -44,19 +69,30 @@ export function SignupForm({
                   type="email"
                   placeholder="m@example.com"
                   required
+                  {...register("email")}
                 />
               </Field>
               <Field>
                 <Field className="grid grid-cols-2 gap-4">
                   <Field>
                     <FieldLabel htmlFor="password">Password</FieldLabel>
-                    <Input id="password" type="password" required />
+                    <Input
+                      id="password"
+                      type="password"
+                      {...register("password")}
+                      required
+                    />
                   </Field>
                   <Field>
-                    <FieldLabel htmlFor="confirm-password">
+                    <FieldLabel htmlFor="confirmPassword">
                       Confirm Password
                     </FieldLabel>
-                    <Input id="confirm-password" type="password" required />
+                    <Input
+                      id="confirmPassword"
+                      type="password"
+                      {...register("confirmPassword")}
+                      required
+                    />
                   </Field>
                 </Field>
                 <FieldDescription>

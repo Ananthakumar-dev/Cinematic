@@ -20,12 +20,27 @@ import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { useForm, SubmitHandler } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import loginSchema, { loginFormInput } from "@/schema/login-schema";
+
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
+  const { register, handleSubmit } = useForm<loginFormInput>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+
+  const onSubmit: SubmitHandler<loginFormInput> = (data: loginFormInput) => {
+    console.log("Login", data);
+  };
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -37,7 +52,7 @@ export function LoginForm({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form>
+          <form onSubmit={handleSubmit(onSubmit)}>
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
@@ -45,7 +60,7 @@ export function LoginForm({
                   id="email"
                   type="email"
                   placeholder="m@example.com"
-                  required
+                  {...register("email")}
                 />
               </Field>
               <Field>
@@ -58,7 +73,11 @@ export function LoginForm({
                     Forgot your password?
                   </a>
                 </div>
-                <Input id="password" type="password" required />
+                <Input
+                  id="password"
+                  type="password"
+                  {...register("password")}
+                />
               </Field>
               <Field>
                 <Button type="submit">Login</Button>

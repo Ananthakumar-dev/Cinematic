@@ -1,12 +1,13 @@
 import { Popcorn } from "lucide-react";
+import Link from "next/link";
 
 const Logo = ({ onlyLogo = false }: { onlyLogo?: boolean }) => {
   return (
-    <div className="flex items-center gap-1">
+    <Link href="/" className="flex items-center gap-1">
       <Popcorn className="text-primary" />
 
       {!onlyLogo && <h5 className="font-bold">Cinematic</h5>}
-    </div>
+    </Link>
   );
 };
 

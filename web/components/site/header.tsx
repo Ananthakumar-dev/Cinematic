@@ -69,7 +69,7 @@ const Header = ({
 
         {/* Signin */}
         <div className="flex items-center">
-          {showSignin && <Button>Sign in</Button>}
+          {showSignin && <Link href="/login"><Button>Sign in</Button></Link>}
           {showThemeToggle && <ThemeComponent />}
 
           <div>

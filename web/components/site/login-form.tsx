@@ -13,6 +13,7 @@ import {
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
@@ -30,7 +31,11 @@ export function LoginForm({
 }: React.ComponentProps<"div">) {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
-  const { register, handleSubmit } = useForm<loginFormInput>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<loginFormInput>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
@@ -62,6 +67,12 @@ export function LoginForm({
                   placeholder="m@example.com"
                   {...register("email")}
                 />
+
+                {errors.email?.message && (
+                  <FieldError className="text-center">
+                    {errors.email?.message}
+                  </FieldError>
+                )}
               </Field>
               <Field>
                 <div className="flex items-center">
@@ -78,6 +89,12 @@ export function LoginForm({
                   type="password"
                   {...register("password")}
                 />
+
+                {errors.password?.message && (
+                  <FieldError className="text-center">
+                    {errors.password?.message}
+                  </FieldError>
+                )}
               </Field>
               <Field>
                 <Button type="submit">Login</Button>

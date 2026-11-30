@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { cn } from "cn";
 
@@ -13,6 +13,7 @@ import {
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
@@ -27,7 +28,11 @@ export function SignupForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
-  const { register, handleSubmit } = useForm<SignupFormInput>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<SignupFormInput>({
     resolver: zodResolver(signupFormShema),
     defaultValues: {
       name: "",
@@ -61,6 +66,12 @@ export function SignupForm({
                   required
                   {...register("name")}
                 />
+
+                {errors.name?.message && (
+                  <FieldError className="text-center">
+                    {errors.name?.message}
+                  </FieldError>
+                )}
               </Field>
               <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
@@ -71,6 +82,12 @@ export function SignupForm({
                   required
                   {...register("email")}
                 />
+
+                {errors.email?.message && (
+                  <FieldError className="text-center">
+                    {errors.email?.message}
+                  </FieldError>
+                )}
               </Field>
               <Field>
                 <Field className="grid grid-cols-2 gap-4">
@@ -82,6 +99,12 @@ export function SignupForm({
                       {...register("password")}
                       required
                     />
+
+                    {errors.password?.message && (
+                      <FieldError className="text-center">
+                        {errors.password?.message}
+                      </FieldError>
+                    )}
                   </Field>
                   <Field>
                     <FieldLabel htmlFor="confirmPassword">
@@ -93,6 +116,12 @@ export function SignupForm({
                       {...register("confirmPassword")}
                       required
                     />
+
+                    {errors.confirmPassword?.message && (
+                      <FieldError className="text-center">
+                        {errors.confirmPassword?.message}
+                      </FieldError>
+                    )}
                   </Field>
                 </Field>
                 <FieldDescription>

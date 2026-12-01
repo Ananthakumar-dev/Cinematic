@@ -7,4 +7,8 @@ const loginSchema = z.object({
 
 export type loginFormInput = z.infer<typeof loginSchema>;
 
+export interface LoginPayload extends loginFormInput {
+    isAdmin: boolean
+}
+
 export default loginSchema;

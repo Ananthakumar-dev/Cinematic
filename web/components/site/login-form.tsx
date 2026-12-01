@@ -43,8 +43,9 @@ export function LoginForm({
     },
   });
 
-  const onSubmit: SubmitHandler<loginFormInput> = (data: loginFormInput) => {
-    console.log("Login", data);
+  const onSubmit: SubmitHandler<loginFormInput> = async (data: loginFormInput) => {
+    const loginData = {...data, isAdmin};
+    const result = await LoginAdmin(loginData);
   };
 
   return (

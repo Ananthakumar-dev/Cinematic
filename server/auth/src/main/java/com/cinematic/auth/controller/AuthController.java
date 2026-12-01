@@ -58,7 +58,10 @@ public class AuthController {
                 new SignupResponse(user.getUsername(), user.getEmail(), token));
     }
 
+    @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody @Valid LoginRequest request) {
+        System.out.println("login request");
+
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new UserNotFoundException("User not found! Please check email"));
 

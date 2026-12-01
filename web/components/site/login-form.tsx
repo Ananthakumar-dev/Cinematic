@@ -19,11 +19,13 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import loginSchema, { loginFormInput } from "@/schema/login-schema";
+import { loginAction } from "@/actions/auth";
+import { toast } from "sonner";
 
 export function LoginForm({
   className,
@@ -31,6 +33,8 @@ export function LoginForm({
 }: React.ComponentProps<"div">) {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
+  const router = useRouter();
+
   const {
     register,
     handleSubmit,
@@ -43,9 +47,19 @@ export function LoginForm({
     },
   });
 
-  const onSubmit: SubmitHandler<loginFormInput> = async (data: loginFormInput) => {
-    const loginData = {...data, isAdmin};
-    const result = await LoginAdmin(loginData);
+  const onSubmit: SubmitHandler<loginFormInput> = async (
+    data: loginFormInput,
+  ) => {
+    const loginData = { ...data, isAdmin };
+
+    try {
+      await loginAction(loginData);
+
+      toast.success("Logged in successfully");
+      router.push(isAdmin ? "/admin/dashboard" : "/dashboard");
+    } catch (error) {
+      toast.error("Failed to login");
+    }
   };
 
   return (

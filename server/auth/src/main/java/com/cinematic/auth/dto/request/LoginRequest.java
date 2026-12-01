@@ -2,9 +2,10 @@ package com.cinematic.auth.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.Getter;
 import lombok.Setter;
+import lombok.Getter;
 
 @Getter
 @Setter
@@ -17,6 +18,6 @@ public class LoginRequest {
     @Size(min = 6, max = 20, message = "Password must be between 6 and 20 characters")
     private String password;
 
-    @NotBlank (message = "User typ is required")
-    private boolean isAdmin;
+    @NotNull (message = "isAdmin is required")
+    private Boolean isAdmin;
 }

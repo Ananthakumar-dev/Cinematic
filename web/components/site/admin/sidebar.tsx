@@ -26,7 +26,7 @@ const data = {
   user: {
     name: "shadcn",
     email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
+    avatar: "",
   },
   navMain: [
     {
@@ -37,15 +37,15 @@ const data = {
       items: [
         {
           title: "Movies",
-          url: "#",
+          url: "/admin/movies",
         },
         {
           title: "Theaters",
-          url: "#",
+          url: "/admin/theaters",
         },
         {
           title: "Shows",
-          url: "#",
+          url: "/admin/shows",
         },
       ]
     },
@@ -69,10 +69,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg">
-              <Link href="/admin/dashboard">
-                <Logo />
-              </Link>
+            <SidebarMenuButton size="lg" render={<Link href="/admin/dashboard" />}>
+              <Logo href={null} />
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

@@ -23,7 +23,7 @@ export async function loginAction(
     const result = await response.json();
     const userType = loginData.isAdmin ? userTypes.ADMIN : userTypes.USER;
 
-    setSession(userType, result.token);
+    await setSession(userType, result.token);
 
     return result;
 }

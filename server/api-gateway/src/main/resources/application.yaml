@@ -15,6 +15,11 @@ spring:
               predicates:
                 - Path=/api/auth/**
 
+            - id: cinema-service-route
+              uri: lb://CINEMA-SERVICE
+              predicates:
+                - Path=/api/cinema/**
+
 eureka:
   client:
     register-with-eureka: true

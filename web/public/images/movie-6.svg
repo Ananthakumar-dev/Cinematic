@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" fill="none">
+  <defs>
+    <linearGradient id="p6" x1="0" y1="0" x2="400" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="55%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#p6)"/>
+  <circle cx="200" cy="210" r="95" fill="#7dd3fc" opacity="0.25"/>
+  <path d="M50 320 Q125 270 200 320 T350 320" stroke="#bae6fd" stroke-width="4" opacity="0.7"/>
+  <path d="M50 355 Q125 305 200 355 T350 355" stroke="#7dd3fc" stroke-width="3" opacity="0.5"/>
+  <text x="200" y="455" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="26" font-weight="800" letter-spacing="3">MONSOON</text>
+  <text x="200" y="485" text-anchor="middle" fill="#bae6fd" font-family="system-ui, sans-serif" font-size="12" letter-spacing="5">LETTERS</text>
+</svg>

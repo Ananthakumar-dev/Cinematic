@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" fill="none">
+  <defs>
+    <linearGradient id="p5" x1="0" y1="0" x2="400" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="50%" stop-color="#7f1d1d"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#p5)"/>
+  <path d="M200 95 L295 320 L200 280 L105 320 Z" fill="#ef4444" opacity="0.8"/>
+  <path d="M125 340 L275 340 L200 440 Z" fill="#fca5a5" opacity="0.25"/>
+  <text x="200" y="470" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="28" font-weight="900" letter-spacing="3">IRONCLAD</text>
+  <text x="200" y="498" text-anchor="middle" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11" letter-spacing="4">THE LAST STAND</text>
+</svg>

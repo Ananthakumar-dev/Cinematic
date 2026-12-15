@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" fill="none">
+  <defs>
+    <linearGradient id="p7" x1="0" y1="0" x2="400" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="55%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#p7)"/>
+  <circle cx="200" cy="200" r="82" fill="#fde047" opacity="0.82"/>
+  <rect x="110" y="290" width="180" height="110" rx="18" fill="#052e16" opacity="0.55"/>
+  <text x="200" y="465" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="25" font-weight="800" letter-spacing="2">CAFE KERALA</text>
+  <text x="200" y="492" text-anchor="middle" fill="#bbf7d0" font-family="system-ui, sans-serif" font-size="11" letter-spacing="4">WARMTH IN EVERY CUP</text>
+</svg>

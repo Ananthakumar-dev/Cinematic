@@ -1,15 +1,23 @@
 import { Popcorn } from "lucide-react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 interface LogoProps {
   onlyLogo?: boolean;
   href?: string | null;
+  className?: string;
+  iconClassName?: string;
 }
 
-const Logo = ({ onlyLogo = false, href = "/" }: LogoProps) => {
+const Logo = ({
+  onlyLogo = false,
+  href = "/",
+  className,
+  iconClassName,
+}: LogoProps) => {
   const content = (
     <>
-      <Popcorn className="text-primary" />
+      <Popcorn className={cn("text-primary", iconClassName)} />
 
       {!onlyLogo && <h5 className="font-bold">Cinematic</h5>}
     </>
@@ -17,13 +25,15 @@ const Logo = ({ onlyLogo = false, href = "/" }: LogoProps) => {
 
   if (href) {
     return (
-      <Link href={href} className="flex items-center gap-1">
+      <Link href={href} className={cn("flex items-center gap-1", className)}>
         {content}
       </Link>
     );
   }
 
-  return <div className="flex items-center gap-1">{content}</div>;
+  return (
+    <div className={cn("flex items-center gap-1", className)}>{content}</div>
+  );
 };
 
 export default Logo;

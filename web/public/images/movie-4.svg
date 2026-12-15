@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" fill="none">
+  <defs>
+    <linearGradient id="p4" x1="0" y1="0" x2="400" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b0764"/>
+      <stop offset="55%" stop-color="#701a75"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#p4)"/>
+  <circle cx="200" cy="220" r="105" fill="#f0abfc" opacity="0.2"/>
+  <rect x="135" y="135" width="130" height="190" rx="65" stroke="#f5d0fe" stroke-width="3" opacity="0.75"/>
+  <circle cx="200" cy="215" r="36" fill="#f472b6" opacity="0.78"/>
+  <text x="200" y="430" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="25" font-weight="800" letter-spacing="2">MIDNIGHT</text>
+  <text x="200" y="462" text-anchor="middle" fill="#f5d0fe" font-family="system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="5">SONATA</text>
+</svg>

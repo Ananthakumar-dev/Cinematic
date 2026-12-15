@@ -68,7 +68,7 @@ const Header = ({
         )}
 
         {/* Signin */}
-        <div className="flex items-center">
+        <div className="flex items-center gap-2">
           {showSignin && <Link href="/login"><Button>Sign in</Button></Link>}
           {showThemeToggle && <ThemeComponent />}
 

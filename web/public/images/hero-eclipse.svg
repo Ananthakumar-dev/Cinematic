@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1200" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#4c0519"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="72%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="planet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="45%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg1)"/>
+  <rect width="1200" height="420" fill="url(#glow1)"/>
+  <circle cx="880" cy="210" r="155" fill="url(#planet)" opacity="0.92"/>
+  <ellipse cx="880" cy="210" rx="250" ry="52" transform="rotate(-14 880 210)" stroke="#fda4af" stroke-opacity="0.45" stroke-width="3"/>
+  <ellipse cx="880" cy="210" rx="295" ry="66" transform="rotate(-14 880 210)" stroke="#818cf8" stroke-opacity="0.25" stroke-width="1.5"/>
+  <circle cx="620" cy="95" r="2" fill="#fff" opacity="0.8"/>
+  <circle cx="710" cy="58" r="1.5" fill="#fff" opacity="0.6"/>
+  <circle cx="1060" cy="80" r="2.5" fill="#fda4af" opacity="0.8"/>
+  <circle cx="1120" cy="310" r="2" fill="#fff" opacity="0.7"/>
+  <circle cx="560" cy="340" r="1.8" fill="#818cf8" opacity="0.7"/>
+  <path d="M0 360 Q320 290 640 345 T1200 325 L1200 420 L0 420 Z" fill="#050811" opacity="0.75"/>
+</svg>

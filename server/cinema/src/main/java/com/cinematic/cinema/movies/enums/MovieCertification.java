@@ -36,6 +36,21 @@ public enum MovieCertification {
             return "18+";
         }
     },
+    UA_THIRTEEN_PLUS {
+        public String getCert() {
+            return "U/A 13+";
+        }
+    },
+    UA_SIXTEEN_PLUS {
+        public String getCert() {
+            return "U/A 16+";
+        }
+    },
+    UA_EIGHTEEN_PLUS {
+        public String getCert() {
+            return "U/A 18+";
+        }
+    },
     Not_Certified {
         public String getCert() {
             return "Not Certified";

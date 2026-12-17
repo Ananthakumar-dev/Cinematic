@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.cinematic.cinema.movies.enums.Genre;
 import com.cinematic.cinema.movies.enums.Language;
 import com.cinematic.cinema.movies.enums.MovieCertification;
 import com.cinematic.cinema.movies.enums.MovieStatus;
@@ -40,11 +41,15 @@ public class Movie {
 
     private MovieStatus status;
 
+    private List<Genre> genres;
+
     private MovieCertification certification;
 
     private Language originalLanguage;
 
     private List<Language> DubbedLanguages;
+
+    private Boolean promoted;
 
     private String posterUrl;
 

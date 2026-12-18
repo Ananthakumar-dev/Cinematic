@@ -1,9 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import { Column, createColumnHelper } from "@tanstack/react-table"
+import { createColumnHelper } from "@tanstack/react-table"
 import {
-  ArrowUpDown,
   Copy,
   ExternalLink,
   Film,
@@ -13,6 +12,7 @@ import {
   Trash2,
 } from "lucide-react"
 
+import { DataTableColumnHeader } from "@/components/site/admin/data-table-column-header"
 import { DataTableFeatures } from "@/components/site/admin/data-table-features"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -66,26 +66,6 @@ function formatDate(dateString: string | null): string {
   })
 }
 
-function SortableHeader<TValue>({
-  column,
-  label,
-}: {
-  column: Column<DataTableFeatures, Movie, TValue>
-  label: string
-}) {
-  return (
-    <Button
-      variant="ghost"
-      size="sm"
-      className="-ml-2 h-8"
-      onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-    >
-      {label}
-      <ArrowUpDown className="ml-1.5 size-3.5" />
-    </Button>
-  )
-}
-
 const columnHelper = createColumnHelper<DataTableFeatures, Movie>()
 
 export const columns = columnHelper.columns([
@@ -114,7 +94,9 @@ export const columns = columnHelper.columns([
   }),
 
   columnHelper.accessor("title", {
-    header: ({ column }) => <SortableHeader column={column} label="Movie" />,
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Movie" />
+    ),
     cell: ({ row }) => {
       const { title, slug, posterUrl } = row.original
       return (
@@ -210,7 +192,9 @@ export const columns = columnHelper.columns([
   }),
 
   columnHelper.accessor("runtime", {
-    header: ({ column }) => <SortableHeader column={column} label="Runtime" />,
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Runtime" />
+    ),
     cell: ({ getValue }) => (
       <span className="tabular-nums text-muted-foreground">
         {formatRuntime(getValue())}
@@ -220,7 +204,7 @@ export const columns = columnHelper.columns([
 
   columnHelper.accessor("releaseDate", {
     header: ({ column }) => (
-      <SortableHeader column={column} label="Release Date" />
+      <DataTableColumnHeader column={column} title="Release Date" />
     ),
     cell: ({ getValue }) => (
       <span className="whitespace-nowrap text-muted-foreground">
@@ -243,7 +227,9 @@ export const columns = columnHelper.columns([
   }),
 
   columnHelper.accessor("interestCount", {
-    header: ({ column }) => <SortableHeader column={column} label="Interest" />,
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Interest" />
+    ),
     cell: ({ getValue }) => (
       <span className="tabular-nums font-medium">
         {(getValue() ?? 0).toLocaleString()}

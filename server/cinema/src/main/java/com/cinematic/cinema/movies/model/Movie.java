@@ -16,7 +16,9 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "movies")
+@Table(
+    name = "movies"
+)
 public class Movie {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,18 +35,21 @@ public class Movie {
 
     @Column(length = 1000)
     private String overview;
-    
+
     private LocalDate releaseDate;
 
     @Column(comment = "Duration of the movie")
     private Integer runtime;
 
+    @Enumerated(EnumType.STRING)
     private MovieStatus status;
 
     private List<Genre> genres;
 
+    @Enumerated(EnumType.STRING)
     private MovieCertification certification;
 
+    @Enumerated(EnumType.STRING)
     private Language originalLanguage;
 
     private List<Language> DubbedLanguages;
@@ -57,10 +62,10 @@ public class Movie {
 
     private Integer interestCount;
 
-    @Column (name = "created_at", updatable = false)
+    @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
-    @Column (name = "updated_at")
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
     @PrePersist

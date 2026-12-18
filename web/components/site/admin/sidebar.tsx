@@ -2,8 +2,7 @@
 
 import * as React from "react";
 import {
-  BookOpen,
-  Bot,
+  Building2,
   Settings2,
   SquareTerminal,
 } from "lucide-react";
@@ -40,14 +39,26 @@ const data = {
           url: "/admin/movies",
         },
         {
-          title: "Theaters",
-          url: "/admin/theaters",
-        },
-        {
           title: "Shows",
           url: "/admin/shows",
         },
-      ]
+      ],
+    },
+    {
+      title: "Theaters",
+      url: "/admin/theaters",
+      icon: Building2,
+      isActive: true,
+      items: [
+        {
+          title: "Cities",
+          url: "/admin/theaters/cities",
+        },
+        {
+          title: "Theaters",
+          url: "/admin/theaters",
+        },
+      ],
     },
     {
       title: "Settings",

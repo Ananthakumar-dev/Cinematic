@@ -35,8 +35,8 @@ public class City {
     @Column(nullable = false, length = 100)
     private String state;
 
-    @Column(nullable = false, length = 100)
-    private String country = "India";
+    @Column(nullable = false, length = 2)
+    private String country = "IN";
 
     @Column(nullable = false)
     private Boolean popular = false;

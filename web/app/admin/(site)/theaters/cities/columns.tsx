@@ -27,8 +27,6 @@ import {
 } from "@/components/ui/dropdown-menu"
 import type { City } from "@/types/city"
 
-export type { City } from "@/types/city"
-
 const columnHelper = createColumnHelper<DataTableFeatures, City>()
 
 export const columns = columnHelper.columns([

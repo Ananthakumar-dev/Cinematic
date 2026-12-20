@@ -5,7 +5,7 @@ import type { NextRequest } from 'next/server'
 const protectedUserRoutes = ["/dashboard", "/account"];
 const authUserRoutes = ["/login", "/signup"];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;
     const adminToken = request.cookies.get("admin-session")?.value;
     const userToken = request.cookies.get("user-session")?.value;

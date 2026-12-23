@@ -4,7 +4,9 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.cinematic.cinema.common.service.FileStorageService;
 import com.cinematic.cinema.exception.ResourceNotFoundException;
+import com.cinematic.cinema.theaters.dto.CityRequest;
 import com.cinematic.cinema.theaters.model.City;
 import com.cinematic.cinema.theaters.repository.CityRepository;
 
@@ -14,6 +16,9 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class CityService {
     private final CityRepository cityRepository;
+    private final FileStorageService fileStorageService;
+
+    private final String DIRECTORY = "city";
 
     public List<City> getCities() {
         return cityRepository.findAll();
@@ -23,26 +28,62 @@ public class CityService {
         return cityRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("City not found"));
     }
 
-    public City addCity(City body) {
-        boolean exists = cityRepository.existsByNameIgnoreCase(body.getName());
+    public City addCity(CityRequest request) {
+        boolean exists = cityRepository.existsByNameIgnoreCase(request.getName());
         if (exists) {
             throw new ResourceNotFoundException("City with name already exists");
         }
 
-        // upload image
-        
+        String slug = request.getName().toLowerCase().trim();
+        slug = slug.replace(" ", "-");
 
-        return cityRepository.save(body);
+        City city = new City();
+        city.setName(request.getName());
+        city.setSlug(slug);
+        city.setState(request.getState());
+        city.setCountry(request.getCountry());
+        city.setPopular(Boolean.TRUE.equals(request.getPopular()));
+        city.setActive(request.getActive() == null || request.getActive());
+
+        // upload image
+        String fileName = fileStorageService.storeFile(request.getIcon(), DIRECTORY);
+        city.setIcon(fileName);
+
+        return cityRepository.save(city);
     }
 
-    public City updateCity(Long id, City body) {
-        City city = cityRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("City not found"));
-        
+    public City updateCity(Long id, CityRequest request) {
+        City city = cityRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("City not found"));
+
+        city.setName(request.getName());
+
+        String slug = city.getName().toLowerCase().trim();
+        slug = slug.replace(" ", "-");
+        city.setSlug(slug);
+
+        city.setState(request.getState());
+        if (request.getCountry() != null) city.setCountry(request.getCountry());
+        if (request.getPopular() != null) city.setPopular(request.getPopular());
+        if (request.getActive() != null) city.setActive(request.getActive());
+
+        // Only replace the stored icon if a new file was uploaded
+        if (request.getIcon() != null && !request.getIcon().isEmpty()) {
+            String fileName = fileStorageService.storeFile(request.getIcon(), DIRECTORY);
+            city.setIcon(fileName);
+        }
+
         return cityRepository.save(city);
     }
 
     public void deleteCity(Long id) {
         City city = cityRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("City not found"));
+
+        String icon = city.getIcon();
+        if (icon != null) {
+            fileStorageService.deleteFile(icon, DIRECTORY);
+        }
+
         cityRepository.delete(city);
     }
 }

@@ -4,9 +4,15 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.util.StringUtils;
+import org.springframework.web.multipart.MultipartFile;
 
 public class FileStorageService {
     private final Path uploadPath;
@@ -22,7 +28,69 @@ public class FileStorageService {
         }
     }
 
-    // single file upload
+    // single file upload without dir
+    public String storeFile(MultipartFile file) {
+        return storeFile(file, null);
+    }
 
-    // multiple file upload
+    // single file upload with dir
+    public String storeFile(MultipartFile file, String dir) {
+        if(file == null || file.isEmpty()) {
+            throw new IllegalArgumentException("File can't be empty");
+        }
+
+        String contentType = file.getContentType();
+        if(!ALLOWED_TYPES.contains(contentType)) {
+            throw new IllegalArgumentException("File type not allowed : " + contentType);
+        }
+
+        // keep original extension, replace name with UUID
+        String originalName = StringUtils.cleanPath(Objects.requireNonNull(file.getOriginalFilename()));
+        String fileExtension = "";
+        int dotIndex = originalName.lastIndexOf('.');
+        if(dotIndex > 0) {
+            fileExtension = originalName.substring(dotIndex);
+        }
+        
+        String uniqueName = UUID.randomUUID() + fileExtension;
+        Path targetPath = this.uploadPath.resolve(dir == null ? uniqueName : dir + "/" + uniqueName);
+        
+        try{
+            Files.copy(file.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException ex) {
+            throw new RuntimeException("Failed to store file" + uniqueName, ex);
+        }
+
+        return uniqueName;
+    }
+
+    // multiple file upload without dir
+    public List<String> storeFiles(List<MultipartFile> files) {
+        return storeFiles(files, null);
+    }
+
+    // multiple file upload with dir
+    public List<String> storeFiles(List<MultipartFile> files, String dir) {
+        if(files == null || files.isEmpty()) {
+            throw new IllegalArgumentException("Files can't be empty");
+        }
+
+        return files.stream()
+                .map(file -> storeFile(file, dir))
+                .collect(Collectors.toList());
+    }
+
+    // delete file
+    public void deleteFile(String fileName) {
+        deleteFile(fileName, null);
+    }
+
+    public void deleteFile(String fileName, String dir) {
+        Path targetPath = this.uploadPath.resolve(dir == null ? fileName : dir + "/" + fileName);
+        try{
+            Files.deleteIfExists(targetPath);
+        } catch (IOException ex) {
+            throw new RuntimeException("Failed to delete file" + fileName, ex);
+        }
+    }
 }

@@ -44,8 +44,8 @@ public class City {
     @Column(nullable = false)
     private Boolean active = true;
 
-    @Column(name = "icon_url", length = 255)
-    private String iconUrl;
+    @Column(name = "icon", length = 255)
+    private String icon;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

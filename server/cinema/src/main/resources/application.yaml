@@ -33,5 +33,4 @@ management:
         include: health,info
 
 app:
-  upload:
-    dir: uploads
+  upload-dir: uploads

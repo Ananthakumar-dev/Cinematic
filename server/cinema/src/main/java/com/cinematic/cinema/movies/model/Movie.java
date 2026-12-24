@@ -60,6 +60,8 @@ public class Movie {
 
     private String trailerUrl;
 
+    private List<String> backDropUrl;
+
     private Integer interestCount;
 
     @Column(name = "created_at", updatable = false)

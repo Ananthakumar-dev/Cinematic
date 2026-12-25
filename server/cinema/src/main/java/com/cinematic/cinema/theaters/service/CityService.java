@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.cinematic.cinema.common.service.FileStorageService;
+import com.cinematic.cinema.common.service.UtilService;
 import com.cinematic.cinema.exception.ResourceNotFoundException;
 import com.cinematic.cinema.theaters.dto.CityRequest;
 import com.cinematic.cinema.theaters.model.City;
@@ -17,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 public class CityService {
     private final CityRepository cityRepository;
     private final FileStorageService fileStorageService;
+    private final UtilService utilService;
 
     private final String DIRECTORY = "city";
 
@@ -34,8 +36,7 @@ public class CityService {
             throw new ResourceNotFoundException("City with name already exists");
         }
 
-        String slug = request.getName().toLowerCase().trim();
-        slug = slug.replace(" ", "-");
+        String slug = utilService.generateSlug(request.getName());
 
         City city = new City();
         city.setName(request.getName());
@@ -58,8 +59,7 @@ public class CityService {
 
         city.setName(request.getName());
 
-        String slug = city.getName().toLowerCase().trim();
-        slug = slug.replace(" ", "-");
+        String slug = utilService.generateSlug(request.getName());
         city.setSlug(slug);
 
         city.setState(request.getState());

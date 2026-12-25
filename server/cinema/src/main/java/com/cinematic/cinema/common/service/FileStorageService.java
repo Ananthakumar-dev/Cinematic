@@ -11,9 +11,11 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
+@Service
 public class FileStorageService {
     private final Path uploadPath;
     private static final List<String> ALLOWED_TYPES = List.of(
@@ -53,12 +55,17 @@ public class FileStorageService {
         }
         
         String uniqueName = UUID.randomUUID() + fileExtension;
-        Path targetPath = this.uploadPath.resolve(dir == null ? uniqueName : dir + "/" + uniqueName);
-        
-        try{
+        boolean hasDir = dir != null && !dir.isBlank();
+        Path targetDir = hasDir
+                ? this.uploadPath.resolve(dir).normalize()
+                : this.uploadPath;
+
+        try {
+            Files.createDirectories(targetDir);
+            Path targetPath = targetDir.resolve(uniqueName);
             Files.copy(file.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException ex) {
-            throw new RuntimeException("Failed to store file" + uniqueName, ex);
+            throw new RuntimeException("Failed to store file " + uniqueName, ex);
         }
 
         return uniqueName;
@@ -86,11 +93,17 @@ public class FileStorageService {
     }
 
     public void deleteFile(String fileName, String dir) {
-        Path targetPath = this.uploadPath.resolve(dir == null ? fileName : dir + "/" + fileName);
-        try{
+        if (fileName == null || fileName.isBlank()) {
+            return;
+        }
+        boolean hasDir = dir != null && !dir.isBlank();
+        Path targetPath = hasDir
+                ? this.uploadPath.resolve(dir).resolve(fileName).normalize()
+                : this.uploadPath.resolve(fileName).normalize();
+        try {
             Files.deleteIfExists(targetPath);
         } catch (IOException ex) {
-            throw new RuntimeException("Failed to delete file" + fileName, ex);
+            throw new RuntimeException("Failed to delete file " + fileName, ex);
         }
     }
 }

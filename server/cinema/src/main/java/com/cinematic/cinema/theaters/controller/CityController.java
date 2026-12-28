@@ -23,12 +23,12 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/api/cinema/theaters/city")
+@RequestMapping("/api/cinema/theaters/cities")
 @RequiredArgsConstructor
 public class CityController {
     private final CityService citySerice;
 
-    @GetMapping("/")
+    @GetMapping
     public List<City> getCities() {
         return citySerice.getCities();
     }

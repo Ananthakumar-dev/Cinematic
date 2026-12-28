@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class MovieController {
     private final MovieService movieService;
 
-    @GetMapping("/")
+    @GetMapping
     public List<Movie> getAllMovies() {
         return movieService.getAllMovies();
     }

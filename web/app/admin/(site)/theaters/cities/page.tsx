@@ -1,9 +1,7 @@
-import { DataTable } from "@/components/site/admin/data-table";
-import { columns } from "./columns";
-import type { City } from "@/types/city";
 import PageHeader from "@/components/site/admin/page-header";
-
-const cities: City[] = [];
+import { Suspense } from "react";
+import CitiesTable from "./cities-table";
+import { TableSkeleton } from "@/components/site/admin/data-table-skeleton";
 
 const CitiesPage = () => {
   return (
@@ -17,7 +15,9 @@ const CitiesPage = () => {
         }}
       />
 
-      <DataTable columns={columns} data={cities} />
+      <Suspense fallback={<TableSkeleton />}>
+        <CitiesTable />
+      </Suspense>
     </div>
   );
 };

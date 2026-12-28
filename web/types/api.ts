@@ -1,0 +1,5 @@
+export interface ApiResponse<DataType> {
+    success: boolean
+    message: string
+    data: DataType
+}

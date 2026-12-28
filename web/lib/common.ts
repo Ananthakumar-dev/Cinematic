@@ -1,7 +1,7 @@
 export const authSegment = "api/auth";
 export const cinemaSegment = "api/cinema";
 export const theaterSegment = `${cinemaSegment}/theaters`;
-export const citySegment = `${cinemaSegment}/cities`;
+export const citySegment = `${cinemaSegment}/theaters/cities`;
 export const screenSegment = `${cinemaSegment}/screens`;
 
 export const userTypes = {

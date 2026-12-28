@@ -1,5 +1,8 @@
 package com.cinematic.cinema.common.service;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class UtilService {
     private static int MAX_SLUG_LENGTH = 25;
 

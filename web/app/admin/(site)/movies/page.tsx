@@ -1,10 +1,10 @@
-import { DataTable } from "@/components/site/admin/data-table";
-import { columns, Movie } from "./columns";
+import { Suspense } from "react";
+
+import { TableSkeleton } from "@/components/site/admin/data-table-skeleton";
 import PageHeader from "@/components/site/admin/page-header";
+import MoviesTable from "./movies-table";
 
-const movies: Movie[] = [];
-
-const page = () => {
+const MoviesPage = () => {
   return (
     <div className="space-y-4">
       <PageHeader
@@ -16,9 +16,11 @@ const page = () => {
         }}
       />
 
-      <DataTable columns={columns} data={movies} />
+      <Suspense fallback={<TableSkeleton columns={8} rows={8} />}>
+        <MoviesTable />
+      </Suspense>
     </div>
   );
 };
 
-export default page;
+export default MoviesPage;

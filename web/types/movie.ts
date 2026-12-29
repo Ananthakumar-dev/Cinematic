@@ -21,6 +21,7 @@ export interface Movie {
   promoted: boolean
   posterUrl?: string | null
   trailerUrl?: string | null
+  backDropUrl?: string[] | null
   interestCount?: number | null
   createdAt?: string
   updatedAt?: string

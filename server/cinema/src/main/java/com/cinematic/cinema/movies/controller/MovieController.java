@@ -37,7 +37,7 @@ public class MovieController {
     @GetMapping("/{id}")
     public ResponseEntity<Movie> getMovieById(@PathVariable Long id) {
         Movie movie = movieService.getMovieById(id);
-        return ResponseEntity.status(HttpStatus.FOUND).body(movie);
+        return ResponseEntity.status(HttpStatus.OK).body(movie);
     }
 
     @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

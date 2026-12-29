@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { useRouter } from "next/navigation"
 import { createColumnHelper } from "@tanstack/react-table"
 import {
   Copy,
@@ -11,7 +12,9 @@ import {
   Star,
   Trash2,
 } from "lucide-react"
+import { toast } from "sonner"
 
+import { deleteMovie } from "@/actions/movie"
 import { DataTableColumnHeader } from "@/components/site/admin/data-table-column-header"
 import { DataTableFeatures } from "@/components/site/admin/data-table-features"
 import { Badge } from "@/components/ui/badge"
@@ -240,51 +243,74 @@ export const columns = columnHelper.columns([
   columnHelper.display({
     id: "actions",
     enableHiding: false,
-    cell: ({ row }) => {
-      const { slug, trailerUrl } = row.original
-
-      return (
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <Button variant="ghost" size="icon-sm">
-                <span className="sr-only">Open menu</span>
-                <MoreHorizontal className="size-4" />
-              </Button>
-            }
-          />
-          <DropdownMenuContent align="end" className="w-44">
-            <DropdownMenuGroup>
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
-              <DropdownMenuItem
-                onClick={() => navigator.clipboard.writeText(slug)}
-              >
-                <Copy className="size-4" />
-                Copy slug
-              </DropdownMenuItem>
-              {trailerUrl && (
-                <DropdownMenuItem
-                  onClick={() =>
-                    window.open(trailerUrl, "_blank", "noopener,noreferrer")
-                  }
-                >
-                  <ExternalLink className="size-4" />
-                  Watch trailer
-                </DropdownMenuItem>
-              )}
-              <DropdownMenuItem>
-                <Pencil className="size-4" />
-                Edit movie
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem variant="destructive">
-              <Trash2 className="size-4" />
-              Delete movie
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      )
-    },
+    cell: ({ row }) => <MovieRowActions movie={row.original} />,
   }),
 ])
+
+function MovieRowActions({ movie }: { movie: Movie }) {
+  const router = useRouter()
+
+  const handleDelete = async () => {
+    try {
+      const result = await deleteMovie(movie.id)
+      if (!result.success) {
+        toast.error(result.message || "Failed to delete movie")
+        return
+      }
+      toast.success(result.message || "Movie deleted successfully")
+      router.refresh()
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Failed to delete movie"
+      )
+    }
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button variant="ghost" size="icon-sm">
+            <span className="sr-only">Open menu</span>
+            <MoreHorizontal className="size-4" />
+          </Button>
+        }
+      />
+      <DropdownMenuContent align="end" className="w-44">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+          <DropdownMenuItem
+            onClick={() => {
+              navigator.clipboard.writeText(movie.slug)
+              toast.success("Slug copied")
+            }}
+          >
+            <Copy className="size-4" />
+            Copy slug
+          </DropdownMenuItem>
+          {movie.trailerUrl && (
+            <DropdownMenuItem
+              onClick={() =>
+                window.open(movie.trailerUrl!, "_blank", "noopener,noreferrer")
+              }
+            >
+              <ExternalLink className="size-4" />
+              Watch trailer
+            </DropdownMenuItem>
+          )}
+          <DropdownMenuItem
+            onClick={() => router.push(`/admin/movies/${movie.id}/edit`)}
+          >
+            <Pencil className="size-4" />
+            Edit movie
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" onClick={handleDelete}>
+          <Trash2 className="size-4" />
+          Delete movie
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
